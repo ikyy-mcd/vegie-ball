@@ -24,7 +24,7 @@ const products = [
   { id: 'sate', name: 'Sate Tempe Bumbu Kacang', category: 'Camilan', price: 24000, rating: '4.8', badge: '', description: 'Tempe bakar berbumbu dengan saus kacang khas rumahan.', image: foodPhoto('photo-1529042410759-befb1204b468'), color: 'mint' },
   { id: 'salad', name: 'Salad Segar Nusantara', category: 'Menu Sehat', price: 27000, rating: '4.6', badge: '', description: 'Sayur lokal renyah dengan dressing wijen yang ringan.', image: foodPhoto('photo-1512621776951-a57141f2eefd'), color: 'cream' },
 ]
-const categories = ['Semua Menu', 'Bakso Tempe', 'Rice Bowl', 'Camilan', 'Menu Sehat']
+const categories = ['Semua Menu']
 const currency = (amount) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount)
 const getAuthLinkType = () => {
   const hashParams = new URLSearchParams(window.location.hash.slice(1))
@@ -107,7 +107,7 @@ function ProductCard({ product, add, quantity = 0 }) {
       <button className="favorite-btn" aria-label={`Sukai ${product.name}`} onClick={(e) => e.currentTarget.classList.toggle('is-favorite')}><Heart size={17} /></button>
     </div>
     <div className="product-info">
-      <div className="product-meta"><span>{product.category}</span><span className="rating"><Star size={13} fill="currentColor" /> {product.rating}</span></div>
+      <div className="product-meta"><span className="rating"><Star size={13} fill="currentColor" /> {product.rating}</span></div>
       <h3>{product.name}</h3>
       <p>{product.description}</p>
       <div className="product-bottom"><strong>{currency(product.price)}</strong>
