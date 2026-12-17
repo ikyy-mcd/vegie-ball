@@ -33,12 +33,13 @@ export async function fetchAvailableProducts() {
   })
 }
 
-export async function createOrder({ customerName, customerPhone, address, fulfillment, payment, items }) {
+export async function createOrder({ customerName, customerPhone, address, fulfillment, deliveryArea, payment, items }) {
   const { data, error } = await supabase.rpc('create_order', {
     p_customer_name: customerName,
     p_customer_phone: customerPhone,
     p_delivery_address: address,
     p_fulfillment: fulfillment,
+    p_delivery_area: deliveryArea,
     p_payment_method: payment,
     p_items: items.map(({ id, quantity }) => ({ id, quantity })),
   })

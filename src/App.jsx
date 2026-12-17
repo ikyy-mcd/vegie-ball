@@ -34,7 +34,7 @@ const getAuthLinkType = () => {
 }
 const isRestaurantOpen = () => {
   const jakartaHour = (new Date().getUTCHours() + 7) % 24
-  return jakartaHour >= 10 && jakartaHour < 22
+  return jakartaHour >= 7 && jakartaHour < 14
 }
 const readStorage = (key, fallback) => {
   try {
@@ -94,8 +94,8 @@ function Footer() {
     <div className="footer-inner">
       <div className="footer-brand"><Logo light /><p>Mochi lembut berisi es krim creamy<br />dan potongan pepaya segar.</p><span className="copyright">© 2026 Mochiya. Dibuat dengan 💚</span></div>
       <div><h4>Jelajahi</h4><Link to="/menu">Semua Menu</Link><Link to="/pesanan">Cek Pesanan</Link></div>
-      <div><h4>Pemesanan Online</h4><p>Setiap hari, 24 jam</p><span className="footer-open"><span /> Pesan kapan saja</span></div>
-      <div><h4>Butuh bantuan?</h4><p>WhatsApp 0858-6115-0075 untuk pertanyaan dan pesanan.</p><a className="footer-contact" href="https://wa.me/6285861150075">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
+      <div><h4>Pemesanan Online</h4><p>Pesan online 24 jam</p><span className="footer-open"><span /> Dapur buka 07.00–14.00 WIB</span></div>
+      <div><h4>Lokasi & bantuan</h4><p>Dapur Mochiya: Lobby MIPA FKIP UST.</p><p>WhatsApp 0858-6115-0075 untuk pertanyaan dan pesanan.</p><a className="footer-contact" href="https://wa.me/6285861150075">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
     </div>
   </footer>
 }
@@ -214,12 +214,13 @@ function QrisPaymentPanel({ total }) {
 function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker }) {
   const navigate = useNavigate()
   const [fulfillment, setFulfillment] = useState('delivery')
+  const [deliveryArea, setDeliveryArea] = useState('campus')
   const [payment, setPayment] = useState('cod')
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const items = menuProducts.filter((product) => cart[product.id])
   const subtotal = items.reduce((sum, product) => sum + product.price * cart[product.id], 0)
-  const deliveryFee = fulfillment === 'delivery' ? 8000 : 0
+  const deliveryFee = fulfillment === 'delivery' && deliveryArea === 'outside' ? 8000 : 0
   const placeOrder = async (event) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
@@ -234,6 +235,7 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
           customerPhone: data.get('phone'),
           address: data.get('address') || '',
           fulfillment,
+          deliveryArea: fulfillment === 'delivery' ? deliveryArea : null,
           payment,
           items: items.map((product) => ({ id: product.id, quantity: cart[product.id] })),
         })
@@ -244,7 +246,7 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
       }
 
       const id = `VB${Date.now().toString().slice(-6)}`
-      const order = { id, items: items.map((p) => ({ ...p, quantity: cart[p.id] })), name: data.get('name'), phone: data.get('phone'), address: data.get('address') || '', fulfillment, payment, subtotal, deliveryFee, status: 'pending', createdAt: new Date().toISOString() }
+      const order = { id, items: items.map((p) => ({ ...p, quantity: cart[p.id] })), name: data.get('name'), phone: data.get('phone'), address: data.get('address') || '', fulfillment, deliveryArea: fulfillment === 'delivery' ? deliveryArea : null, payment, subtotal, deliveryFee, status: 'pending', createdAt: new Date().toISOString() }
       saveOrder(order)
       saveTracker({ orderCode: id, trackingToken: id })
       clearCart()
@@ -258,10 +260,10 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
   return <><main className="checkout-page page-width"><div className="breadcrumb"><Link to="/">Beranda</Link><span>/</span><span>Checkout</span></div><Link to="/menu" className="back-link"><ArrowLeft size={16} /> Kembali pilih menu</Link><h1>Satu langkah lagi<br />menuju <em>enak.</em></h1>
     <form className="checkout-layout" onSubmit={placeOrder}><div className="checkout-form">
       <section className="form-section"><div className="form-section-heading"><span className="step-number">01</span><div><h2>Informasi pemesan</h2><p>Kami akan menghubungimu lewat WhatsApp.</p></div></div><label className="field-label">Nama lengkap<input name="name" autoComplete="name" placeholder="Contoh: Dinda Putri" required /></label><label className="field-label">Nomor WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="08xx xxxx xxxx" required /></label></section>
-      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Kurir Mochiya · Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Waktu pengambilan dikonfirmasi via WhatsApp</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." rows="3" required /></label>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Mochiya</strong><small>Jl. Melati No. 18, Bandung · Buka 10.00–22.00</small></span></div>}</section>
+      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Gratis di area kampus UST · luar kampus Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Waktu pengambilan dikonfirmasi via WhatsApp</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <><div className="delivery-area-options" role="group" aria-label="Pilih area pengantaran"><button type="button" aria-pressed={deliveryArea === 'campus'} className={`payment-option ${deliveryArea === 'campus' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('campus')}><MapPin size={17} /><span><strong>Di dalam kampus UST</strong><small>Gratis ongkir</small></span><span className="radio-dot" /></button><button type="button" aria-pressed={deliveryArea === 'outside'} className={`payment-option ${deliveryArea === 'outside' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('outside')}><Truck size={17} /><span><strong>Di luar kampus</strong><small>Ongkir Rp8.000</small></span><span className="radio-dot" /></button></div><label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama gedung/ruangan, jalan, kecamatan, kota..." rows="3" required /></label></>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Mochiya</strong><small>Lobby MIPA FKIP UST · Buka 07.00–14.00 WIB</small></span></div>}</section>
       <section className="form-section"><div className="form-section-heading"><span className="step-number">03</span><div><h2>Pilih pembayaran</h2><p>Pembayaran aman, pilih yang kamu suka.</p></div></div><div className="payment-options"><button type="button" className={`payment-option ${payment === 'cod' ? 'choice-selected' : ''}`} onClick={() => setPayment('cod')}><Banknote size={19} /><span><strong>Bayar di tempat (COD)</strong><small>{fulfillment === 'delivery' ? 'Bayar tunai ke kurir saat pesanan tiba' : 'Bayar tunai saat mengambil pesanan'}</small></span><span className="radio-dot" /></button><button type="button" className={`payment-option ${payment === 'digital' ? 'choice-selected' : ''}`} onClick={() => setPayment('digital')}><QrCode size={19} /><span><strong>QRIS</strong><small>Pindai kode QR dengan mobile banking atau e-wallet</small></span><span className="radio-dot" /></button></div>{payment === 'digital' && <QrisPaymentPanel total={subtotal + deliveryFee} />}</section>
       {error && <div className="form-error">{error}</div>}
-    </div><aside className="order-summary"><h2>Ringkasan pesanan</h2>{items.length ? <div className="summary-items">{items.map((p) => <div key={p.id}><span>{cart[p.id]}× {p.name}</span><strong>{currency(cart[p.id] * p.price)}</strong></div>)}</div> : <div className="summary-empty">Belum ada menu di keranjang. <Link to="/menu">Pilih menu</Link></div>}<div className="summary-line"><span>Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="summary-line"><span>Ongkos kirim</span><strong>{deliveryFee ? currency(deliveryFee) : 'Gratis'}</strong></div><div className="summary-grand"><span>Total pembayaran</span><strong>{currency(subtotal + deliveryFee)}</strong></div><button className="btn-primary full-btn" type="submit" disabled={!items.length || submitting}>{submitting ? 'Menyimpan pesanan…' : 'Buat pesanan'} {!submitting && <ArrowRight size={17} />}</button><p className="secure-note"><BadgeCheck size={15} /> Tanpa perlu daftar atau masuk akun</p><div className="order-hours"><Clock3 size={15} /> Pesan online 24 jam. Pesanan di luar jam dapur diproses saat dapur buka (10.00–22.00 WIB).</div></aside></form>
+    </div><aside className="order-summary"><h2>Ringkasan pesanan</h2>{items.length ? <div className="summary-items">{items.map((p) => <div key={p.id}><span>{cart[p.id]}× {p.name}</span><strong>{currency(cart[p.id] * p.price)}</strong></div>)}</div> : <div className="summary-empty">Belum ada menu di keranjang. <Link to="/menu">Pilih menu</Link></div>}<div className="summary-line"><span>Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="summary-line"><span>Ongkos kirim</span><strong>{deliveryFee ? currency(deliveryFee) : 'Gratis'}</strong></div><div className="summary-grand"><span>Total pembayaran</span><strong>{currency(subtotal + deliveryFee)}</strong></div><button className="btn-primary full-btn" type="submit" disabled={!items.length || submitting}>{submitting ? 'Menyimpan pesanan…' : 'Buat pesanan'} {!submitting && <ArrowRight size={17} />}</button><p className="secure-note"><BadgeCheck size={15} /> Tanpa perlu daftar atau masuk akun</p><div className="order-hours"><Clock3 size={15} /> Pesan online 24 jam. Pesanan di luar jam dapur diproses saat dapur buka (07.00–14.00 WIB).</div></aside></form>
   </main><Footer /></>
 }
 
