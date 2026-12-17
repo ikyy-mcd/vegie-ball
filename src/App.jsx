@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, BadgeCheck, Banknote, Check, ChevronDown, Clock3,
-  CreditCard, Heart, Leaf, MapPin, Menu as MenuIcon, Minus, Plus, Search, ShoppingBag,
+  ArrowLeft, ArrowRight, BadgeCheck, Banknote, Check, ChevronDown, Clock3,
+  CreditCard, Heart, MapPin, Menu as MenuIcon, Minus, Plus, Search, ShoppingBag,
   ShoppingBasket, SlidersHorizontal, Sparkles, Star, Truck, X,
 } from 'lucide-react'
 import {
@@ -68,7 +68,6 @@ function Header({ cartCount, openCart }) {
         <nav className={`main-nav ${mobileOpen ? 'mobile-open' : ''}`}>
           <NavLink to="/" end className={navClass} onClick={() => setMobileOpen(false)}>Beranda</NavLink>
           <NavLink to="/menu" className={navClass} onClick={() => setMobileOpen(false)}>Menu</NavLink>
-          <a className="nav-link" href="/#cerita" onClick={() => setMobileOpen(false)}>Cerita Kami</a>
           <a className="nav-link" href="/#footer" onClick={() => setMobileOpen(false)}>Kontak</a>
           <form className="mobile-search" onSubmit={submitSearch}><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Cari menu..." /><button aria-label="Cari"><Search size={18} /></button></form>
         </nav>
@@ -91,9 +90,9 @@ function Footer() {
   return <footer className="footer" id="footer">
     <div className="footer-inner">
       <div className="footer-brand"><Logo light /><p>Mochi lembut berisi es krim creamy<br />dan potongan pepaya segar.</p><span className="copyright">© 2026 Mochiya. Dibuat dengan 💚</span></div>
-      <div><h4>Jelajahi</h4><Link to="/menu">Semua Menu</Link><a href="/#cerita">Cerita Kami</a><Link to="/pesanan">Cek Pesanan</Link></div>
-      <div><h4>Jam Operasional</h4><p>Setiap hari</p><p>10.00 — 22.00 WIB</p><span className="footer-open"><span /> Siap melayani kamu</span></div>
-      <div><h4>Butuh bantuan?</h4><p>WhatsApp kami untuk pertanyaan dan pesanan khusus.</p><a className="footer-contact" href="https://wa.me/6281234567890">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
+      <div><h4>Jelajahi</h4><Link to="/menu">Semua Menu</Link><Link to="/pesanan">Cek Pesanan</Link></div>
+      <div><h4>Pemesanan Online</h4><p>Setiap hari, 24 jam</p><span className="footer-open"><span /> Pesan kapan saja</span></div>
+      <div><h4>Butuh bantuan?</h4><p>WhatsApp 0858-6115-0075 untuk pertanyaan dan pesanan.</p><a className="footer-contact" href="https://wa.me/6285861150075">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
     </div>
   </footer>
 }
@@ -129,7 +128,7 @@ function HomePage() {
           <div className="eyebrow"><span className="eyebrow-dot" /> MOCHI ES KRIM DENGAN PEPAYA SEGAR</div>
           <h1>Mochi lembut,<br />isi <em>istimewa.</em></h1>
           <p className="hero-description">Kenali Mochiya: mochi kenyal yang menyimpan es krim creamy dan potongan buah pepaya segar di dalamnya. Manis, dingin, dan menyenangkan di setiap gigitan.</p>
-          <div className="hero-actions"><Link className="btn-primary" to="/menu">Jelajahi Mochiya <ArrowRight size={17} /></Link><a className="btn-text" href="#cerita">Cerita Mochiya <ArrowDown size={16} /></a></div>
+          <div className="hero-actions"><Link className="btn-primary" to="/menu">Jelajahi Mochiya <ArrowRight size={17} /></Link></div>
           <div className="hero-proof"><div className="avatar-stack"><span>🍈</span><span>🍦</span><span>🍡</span></div><div><div className="proof-stars">MOCHI</div><small>Kenyal di luar, creamy di dalam</small></div><span className="proof-divider" /><div className="proof-leaf"><Sparkles size={17} /><small>Potongan pepaya</small></div></div>
           <span className="hero-scribble">Dingin, lembut, bikin ceria ♡</span>
         </div>
@@ -159,8 +158,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="story-section" id="cerita"><div className="story-inner page-width"><div className="story-image"><img src={foodPhoto('photo-1526318472351-c75fcf070305')} alt="Pepaya segar terbelah di atas daun pisang" /><span className="story-tag"><Sparkles size={15} /> MOCHI ES KRIM PEPAYA</span></div><div className="story-copy"><div className="eyebrow section-eyebrow">CERITA DI BALIK MOCHIYA</div><h2>Gigitan kecil,<br /><em>ceria besar.</em></h2><p>Mochiya dibuat untuk menghadirkan kejutan sederhana: kulit mochi yang kenyal, es krim yang lembut, dan potongan pepaya yang segar. Perpaduan tekstur dan rasa yang paling nikmat disantap dalam keadaan dingin.</p><div className="story-signature"><span className="signature-icon"><Heart size={19} /></span><span><strong>Manisnya pas, segarnya terasa</strong><small>Mochi, es krim, dan pepaya</small></span></div><Link to="/menu" className="btn-primary">Pilih Mochiya <ArrowRight size={17} /></Link></div></div></section>
-
       <section className="closing-cta page-width"><span className="cta-leaf"><Sparkles size={24} /></span><div><h2>Siap menikmati Mochiya?</h2><p>Mochi dingin dengan es krim dan pepaya menantimu.</p></div><Link to="/menu" className="btn-light">Pilih Mochiya <ArrowRight size={17} /></Link><span className="cta-decoration">✳</span></section>
     </main>
     <Footer />
@@ -171,7 +168,6 @@ function MenuPage({ add, cart, menuProducts }) {
   const [params, setParams] = useSearchParams()
   const [active, setActive] = useState('Semua Menu')
   const [query, setQuery] = useState(params.get('q') || '')
-  const isOpen = isRestaurantOpen()
   useEffect(() => { setQuery(params.get('q') || '') }, [params])
   const visible = useMemo(() => menuProducts.filter((p) => (active === 'Semua Menu' || p.category === active) && `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(query.toLowerCase())), [active, menuProducts, query])
   return <><main className="menu-page page-width">
@@ -183,7 +179,7 @@ function MenuPage({ add, cart, menuProducts }) {
     </div>
     <div className="catalog-summary"><span><strong>{visible.length}</strong> menu tersedia</span><button className="sort-button" onClick={() => setActive('Semua Menu')}>Rekomendasi <ChevronDown size={15} /></button></div>
     <ProductGrid items={visible} add={add} cart={cart} />
-    <div className="menu-hours"><Clock3 size={18} /><span><strong>{isOpen ? 'Pesan saat kami buka' : 'Pemesanan sedang tutup'}</strong> Setiap hari, 10.00–22.00 WIB</span><span className="open-indicator"><i /> {isOpen ? 'Siap melayani' : 'Buka pukul 10.00'}</span></div>
+    <div className="menu-hours"><Clock3 size={18} /><span><strong>Pemesanan online 24 jam</strong> Pesan kapan saja, setiap hari</span><span className="open-indicator"><i /> Selalu tersedia</span></div>
   </main><Footer /></>
 }
 
@@ -209,12 +205,10 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
   const items = menuProducts.filter((product) => cart[product.id])
   const subtotal = items.reduce((sum, product) => sum + product.price * cart[product.id], 0)
   const deliveryFee = fulfillment === 'delivery' ? 8000 : 0
-  const isOpen = isRestaurantOpen()
   const placeOrder = async (event) => {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     if (!items.length) { setError('Keranjang masih kosong. Pilih menu terlebih dahulu.'); return }
-    if (!isOpen) { setError('Pemesanan online tersedia setiap hari pukul 10.00–22.00 WIB.'); return }
     if (!data.get('name') || !data.get('phone') || (fulfillment === 'delivery' && !data.get('address'))) { setError('Lengkapi informasi pemesan dan alamat terlebih dahulu.'); return }
     setSubmitting(true)
     setError('')
@@ -249,10 +243,10 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
   return <><main className="checkout-page page-width"><div className="breadcrumb"><Link to="/">Beranda</Link><span>/</span><span>Checkout</span></div><Link to="/menu" className="back-link"><ArrowLeft size={16} /> Kembali pilih menu</Link><h1>Satu langkah lagi<br />menuju <em>enak.</em></h1>
     <form className="checkout-layout" onSubmit={placeOrder}><div className="checkout-form">
       <section className="form-section"><div className="form-section-heading"><span className="step-number">01</span><div><h2>Informasi pemesan</h2><p>Kami akan menghubungimu lewat WhatsApp.</p></div></div><label className="field-label">Nama lengkap<input name="name" autoComplete="name" placeholder="Contoh: Dinda Putri" required /></label><label className="field-label">Nomor WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="08xx xxxx xxxx" required /></label></section>
-      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Kurir Mochiya · Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Siap dalam 25 menit</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." rows="3" required /></label>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Mochiya</strong><small>Jl. Melati No. 18, Bandung · Buka 10.00–22.00</small></span></div>}</section>
+      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Kurir Mochiya · Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Waktu pengambilan dikonfirmasi via WhatsApp</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama jalan, nomor rumah, kecamatan, kota..." rows="3" required /></label>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Mochiya</strong><small>Jl. Melati No. 18, Bandung · Buka 10.00–22.00</small></span></div>}</section>
       <section className="form-section"><div className="form-section-heading"><span className="step-number">03</span><div><h2>Pilih pembayaran</h2><p>Pembayaran aman, pilih yang kamu suka.</p></div></div><div className="payment-options"><button type="button" className={`payment-option ${payment === 'transfer' ? 'choice-selected' : ''}`} onClick={() => setPayment('transfer')}><Banknote size={19} /><span><strong>Transfer bank</strong><small>Konfirmasi manual via WhatsApp</small></span><span className="radio-dot" /></button><button type="button" className={`payment-option ${payment === 'digital' ? 'choice-selected' : ''}`} onClick={() => setPayment('digital')}><CreditCard size={19} /><span><strong>Pembayaran digital</strong><small>QRIS, e-wallet, kartu</small></span><span className="radio-dot" /></button></div></section>
       {error && <div className="form-error">{error}</div>}
-    </div><aside className="order-summary"><h2>Ringkasan pesanan</h2>{items.length ? <div className="summary-items">{items.map((p) => <div key={p.id}><span>{cart[p.id]}× {p.name}</span><strong>{currency(cart[p.id] * p.price)}</strong></div>)}</div> : <div className="summary-empty">Belum ada menu di keranjang. <Link to="/menu">Pilih menu</Link></div>}<div className="summary-line"><span>Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="summary-line"><span>Ongkos kirim</span><strong>{deliveryFee ? currency(deliveryFee) : 'Gratis'}</strong></div><div className="summary-grand"><span>Total pembayaran</span><strong>{currency(subtotal + deliveryFee)}</strong></div><button className="btn-primary full-btn" type="submit" disabled={!items.length || submitting}>{submitting ? 'Menyimpan pesanan…' : 'Buat pesanan'} {!submitting && <ArrowRight size={17} />}</button><p className="secure-note"><BadgeCheck size={15} /> Tanpa perlu daftar atau masuk akun</p><div className="order-hours"><Clock3 size={15} /> Pemesanan tersedia 10.00–22.00 WIB</div></aside></form>
+    </div><aside className="order-summary"><h2>Ringkasan pesanan</h2>{items.length ? <div className="summary-items">{items.map((p) => <div key={p.id}><span>{cart[p.id]}× {p.name}</span><strong>{currency(cart[p.id] * p.price)}</strong></div>)}</div> : <div className="summary-empty">Belum ada menu di keranjang. <Link to="/menu">Pilih menu</Link></div>}<div className="summary-line"><span>Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="summary-line"><span>Ongkos kirim</span><strong>{deliveryFee ? currency(deliveryFee) : 'Gratis'}</strong></div><div className="summary-grand"><span>Total pembayaran</span><strong>{currency(subtotal + deliveryFee)}</strong></div><button className="btn-primary full-btn" type="submit" disabled={!items.length || submitting}>{submitting ? 'Menyimpan pesanan…' : 'Buat pesanan'} {!submitting && <ArrowRight size={17} />}</button><p className="secure-note"><BadgeCheck size={15} /> Tanpa perlu daftar atau masuk akun</p><div className="order-hours"><Clock3 size={15} /> Pesan online 24 jam. Pesanan di luar jam dapur diproses saat dapur buka (10.00–22.00 WIB).</div></aside></form>
   </main><Footer /></>
 }
 

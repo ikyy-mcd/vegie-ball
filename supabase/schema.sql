@@ -185,10 +185,6 @@ begin
   if jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 30 then
     raise exception 'Keranjang pesanan tidak valid.';
   end if;
-  if extract(hour from (now() at time zone 'Asia/Jakarta')) < 10
-     or extract(hour from (now() at time zone 'Asia/Jakarta')) >= 22 then
-    raise exception 'Pemesanan online tersedia setiap hari pukul 10.00–22.00 WIB.';
-  end if;
 
   for v_item in select value from jsonb_array_elements(p_items)
   loop
