@@ -308,6 +308,40 @@ function OrderLookupPage({ trackers }) {
   return <><main className="order-page page-width"><div className="breadcrumb"><Link to="/">Beranda</Link><span>/</span><span>Cek pesanan</span></div><div className="order-card lookup-card"><div className="order-success"><span><Search size={23} /></span><div className="eyebrow section-eyebrow">PESANANMU, KAMI JAGA</div><h1>Cek status<br /><em>pesananmu.</em></h1><p>Masukkan nomor pesanan yang tertera pada konfirmasi setelah checkout.</p></div><form className="lookup-form" onSubmit={submit}><label className="field-label">Nomor pesanan<input value={orderCode} onChange={(event) => { setOrderCode(event.target.value); setError('') }} placeholder="Contoh: VB123456" required /></label>{error && <div className="form-error">{error}</div>}<button className="btn-primary full-btn" type="submit">Lihat status pesanan <ArrowRight size={16} /></button></form><Link className="continue-shopping" to="/menu">Belum pesan? Lihat menu</Link></div></main><Footer /></>
 }
 
+function AdminProductImageEditor({ product, busy, onSave }) {
+  const [imageUrl, setImageUrl] = useState(product.image_url)
+  const [previewStatus, setPreviewStatus] = useState('loading')
+
+  const saveImage = (event) => {
+    event.preventDefault()
+    if (previewStatus !== 'ready') return
+    onSave(product.id, { image_url: imageUrl.trim() })
+  }
+
+  return <form className="admin-image-form" onSubmit={saveImage}>
+    {imageUrl
+      ? <img src={imageUrl} alt={`Pratinjau foto ${product.name}`} onLoad={() => setPreviewStatus('ready')} onError={() => setPreviewStatus('error')} />
+      : <div className="admin-image-preview-empty">Pratinjau</div>}
+    <input
+      aria-label={`URL foto ${product.name}`}
+      name="image_url"
+      type="url"
+      value={imageUrl}
+      onChange={(event) => { setImageUrl(event.target.value); setPreviewStatus('loading') }}
+      placeholder="https://.../foto.jpg"
+      required
+    />
+    <button type="submit" disabled={busy || previewStatus !== 'ready'}>Simpan foto</button>
+    <small className={previewStatus === 'error' ? 'admin-image-error' : ''}>
+      {previewStatus === 'error'
+        ? 'Gambar tidak dapat dimuat. Gunakan URL langsung ke file gambar, bukan halaman berbagi.'
+        : previewStatus === 'ready'
+          ? 'Pratinjau gambar berhasil dimuat.'
+          : 'Tempel URL langsung file gambar, bukan tautan halaman berbagi.'}
+    </small>
+  </form>
+}
+
 function AdminProductManager({ products: menuItems, onRefresh }) {
   const [formError, setFormError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -376,7 +410,7 @@ function AdminProductManager({ products: menuItems, onRefresh }) {
       <label>Kategori<input name="category" placeholder="Kategori" required /></label>
       <label>Harga<input name="price" type="number" min="1" placeholder="28000" required /></label>
       <label className="admin-product-description">Deskripsi<input name="description" placeholder="Deskripsi singkat" required /></label>
-      <label className="admin-product-image">URL foto<input name="image_url" type="url" placeholder="https://..." required /></label>
+      <label className="admin-product-image">URL foto langsung<input name="image_url" type="url" placeholder="https://.../foto.jpg" required /><small>Gunakan URL file gambar langsung, bukan tautan halaman berbagi.</small></label>
       <button className="btn-primary" type="submit" disabled={busy}>{busy ? 'Menyimpan…' : 'Tambah menu'} <Plus size={15} /></button>
     </form>
     <div className="admin-product-list">{menuItems.map((product) => <div className="admin-product-row" key={product.id}>
@@ -388,6 +422,7 @@ function AdminProductManager({ products: menuItems, onRefresh }) {
       </form>
       <button className={`stock-toggle ${product.is_available ? 'stock-on' : ''}`} disabled={busy} onClick={() => updateProduct(product.id, { is_available: !product.is_available })}>{product.is_available ? 'Tersedia' : 'Habis'}</button>
       <button className="delete-product" disabled={busy} onClick={() => deleteProduct(product.id)}>Hapus</button>
+      <AdminProductImageEditor key={`${product.id}-${product.image_url}`} product={product} busy={busy} onSave={updateProduct} />
     </div>)}</div>
   </section>
 }
