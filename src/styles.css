@@ -200,3 +200,19 @@ h1, h2, h3, p { margin-top: 0; }
   .mochi-feature > img { height: 220px; }
   .mochi-feature h3 { font-size: 24px; }
 }
+
+.qris-payment-panel { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px; border: 1px solid #e1e9dd; border-radius: 9px; background: #f7f9f4; }
+.qris-payment-panel > img { width: 140px; height: 140px; flex: 0 0 auto; border: 1px solid #e5eae2; border-radius: 6px; background: white; object-fit: contain; }
+.qris-payment-copy { display: grid; gap: 7px; color: #536653; font-size: 10px; line-height: 1.5; }
+.qris-payment-copy strong { color: #354638; font: 700 12px Manrope, sans-serif; }
+.qris-payment-copy p { margin: 0; color: #788478; }
+.qris-payment-copy b { color: #315d36; }
+.qris-payment-copy small { color: #788478; font-size: 9px; }
+
+@media (max-width: 720px) {
+  .qris-payment-panel { align-items: flex-start; gap: 10px; padding: 10px; }
+  .qris-payment-panel > img { width: 112px; height: 112px; }
+  .qris-payment-copy { gap: 5px; font-size: 9px; }
+  .qris-payment-copy strong { font-size: 11px; }
+  .qris-payment-copy small { font-size: 8px; }
+}

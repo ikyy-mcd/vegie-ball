@@ -9,6 +9,10 @@ test('normalizes Google Drive image sharing links', () => {
   assert.equal(normalizeImageUrl(`https://drive.google.com/file/d/${fileId}/view?usp=sharing`), directImageUrl)
   assert.equal(normalizeImageUrl(`https://drive.google.com/open?id=${fileId}`), directImageUrl)
   assert.equal(normalizeImageUrl(`https://drive.google.com/uc?export=download&id=${fileId}`), directImageUrl)
+  assert.equal(
+    normalizeImageUrl('https://drive.google.com/file/d/1ICGxtv_v8qqOzrz2ve0qzw2ylYiH_kP8/view?usp=sharing'),
+    'https://drive.google.com/thumbnail?id=1ICGxtv_v8qqOzrz2ve0qzw2ylYiH_kP8&sz=w1600',
+  )
 })
 
 test('leaves direct image URLs and non-image Drive links unchanged', () => {
