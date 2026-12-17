@@ -5,6 +5,7 @@ import {
   CreditCard, Heart, MapPin, Menu as MenuIcon, Minus, Plus, Search, ShoppingBag,
   ShoppingBasket, SlidersHorizontal, Sparkles, Star, Truck, X,
 } from 'lucide-react'
+import heroImage from './assets/mochiya-home-hero.jpg'
 import {
   createOrder as createSupabaseOrder,
   fetchAvailableProducts,
@@ -133,7 +134,7 @@ function HomePage() {
           <span className="hero-scribble">Dingin, lembut, bikin ceria ♡</span>
         </div>
         <div className="hero-visual">
-          <div className="hero-image-frame"><img src={foodPhoto('photo-1623069399258-b0d1cc013bc8', 1100)} alt="Mochi berwarna pink dengan isian lembut" /></div>
+          <div className="hero-image-frame"><img src={heroImage} alt="Kemasan mochi Mochiya dengan pepaya segar" /></div>
           <div className="hero-sticker"><span>MOCHI</span><strong>ya</strong><span>GOOD MOOD</span><Heart size={15} fill="currentColor" /></div>
           <div className="hero-note"><span className="note-icon"><Sparkles size={18} /></span><span><strong>Isi istimewa</strong><small>Es krim & pepaya</small></span><BadgeCheck size={17} className="note-check" /></div>
           <span className="hero-sparkle sparkle-one">✳</span><span className="hero-sparkle sparkle-two">✳</span>
