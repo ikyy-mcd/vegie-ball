@@ -31,7 +31,7 @@ create table if not exists public.orders (
   customer_phone text not null,
   delivery_address text not null default '',
   fulfillment text not null check (fulfillment in ('delivery', 'pickup')),
-  payment_method text not null check (payment_method in ('transfer', 'digital')),
+  payment_method text not null check (payment_method in ('cod', 'digital')),
   payment_status text not null default 'pending'
     check (payment_status in ('pending', 'verified', 'rejected')),
   status text not null default 'pending'
@@ -173,7 +173,7 @@ begin
   if coalesce(p_fulfillment, '') not in ('delivery', 'pickup') then
     raise exception 'Pilih pengantaran atau ambil sendiri.';
   end if;
-  if coalesce(p_payment_method, '') not in ('transfer', 'digital') then
+  if coalesce(p_payment_method, '') not in ('cod', 'digital') then
     raise exception 'Metode pembayaran tidak valid.';
   end if;
   if p_fulfillment = 'delivery' and length(trim(coalesce(p_delivery_address, ''))) not between 5 and 500 then
@@ -250,6 +250,7 @@ as $$
   select jsonb_build_object(
     'order_code', o.order_code,
     'status', o.status,
+    'payment_method', o.payment_method,
     'payment_status', o.payment_status,
     'fulfillment', o.fulfillment,
     'total', o.total,
