@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { normalizeImageUrl } from './imageUrl.js'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -26,7 +27,10 @@ export async function fetchAvailableProducts() {
     .order('sort_order', { ascending: true })
 
   throwOnError(error, 'Gagal memuat menu')
-  return data.map((product) => ({ ...product, image: product.image_url }))
+  return data.map((product) => {
+    const imageUrl = normalizeImageUrl(product.image_url)
+    return { ...product, image_url: imageUrl, image: imageUrl }
+  })
 }
 
 export async function createOrder({ customerName, customerPhone, address, fulfillment, payment, items }) {

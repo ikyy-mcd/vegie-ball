@@ -6,6 +6,7 @@ import {
   ShoppingBasket, SlidersHorizontal, Sparkles, Star, Truck, X,
 } from 'lucide-react'
 import heroImage from './assets/mochiya-home-hero.jpg'
+import { normalizeImageUrl } from './imageUrl.js'
 import {
   createOrder as createSupabaseOrder,
   fetchAvailableProducts,
@@ -311,16 +312,17 @@ function OrderLookupPage({ trackers }) {
 function AdminProductImageEditor({ product, busy, onSave }) {
   const [imageUrl, setImageUrl] = useState(product.image_url)
   const [previewStatus, setPreviewStatus] = useState('loading')
+  const previewUrl = normalizeImageUrl(imageUrl)
 
   const saveImage = (event) => {
     event.preventDefault()
     if (previewStatus !== 'ready') return
-    onSave(product.id, { image_url: imageUrl.trim() })
+    onSave(product.id, { image_url: previewUrl })
   }
 
   return <form className="admin-image-form" onSubmit={saveImage}>
-    {imageUrl
-      ? <img src={imageUrl} alt={`Pratinjau foto ${product.name}`} onLoad={() => setPreviewStatus('ready')} onError={() => setPreviewStatus('error')} />
+    {previewUrl
+      ? <img src={previewUrl} alt={`Pratinjau foto ${product.name}`} onLoad={() => setPreviewStatus('ready')} onError={() => setPreviewStatus('error')} />
       : <div className="admin-image-preview-empty">Pratinjau</div>}
     <input
       aria-label={`URL foto ${product.name}`}
@@ -334,10 +336,12 @@ function AdminProductImageEditor({ product, busy, onSave }) {
     <button type="submit" disabled={busy || previewStatus !== 'ready'}>Simpan foto</button>
     <small className={previewStatus === 'error' ? 'admin-image-error' : ''}>
       {previewStatus === 'error'
-        ? 'Gambar tidak dapat dimuat. Gunakan URL langsung ke file gambar, bukan halaman berbagi.'
+        ? 'Gambar tidak dapat dimuat. Pastikan URL benar dan file Drive dapat diakses siapa saja yang memiliki tautan.'
         : previewStatus === 'ready'
-          ? 'Pratinjau gambar berhasil dimuat.'
-          : 'Tempel URL langsung file gambar, bukan tautan halaman berbagi.'}
+          ? previewUrl !== imageUrl.trim()
+            ? 'Pratinjau Drive berhasil dimuat; URL gambar akan disimpan otomatis.'
+            : 'Pratinjau gambar berhasil dimuat.'
+          : 'Tempel URL gambar atau tautan berbagi file Google Drive.'}
     </small>
   </form>
 }
@@ -359,7 +363,7 @@ function AdminProductManager({ products: menuItems, onRefresh }) {
         category: form.get('category').trim(),
         description: form.get('description').trim(),
         price: Number(form.get('price')),
-        image_url: form.get('image_url').trim(),
+        image_url: normalizeImageUrl(form.get('image_url')),
         sort_order: menuItems.length + 1,
       })
       if (error) throw error
@@ -410,11 +414,11 @@ function AdminProductManager({ products: menuItems, onRefresh }) {
       <label>Kategori<input name="category" placeholder="Kategori" required /></label>
       <label>Harga<input name="price" type="number" min="1" placeholder="28000" required /></label>
       <label className="admin-product-description">Deskripsi<input name="description" placeholder="Deskripsi singkat" required /></label>
-      <label className="admin-product-image">URL foto langsung<input name="image_url" type="url" placeholder="https://.../foto.jpg" required /><small>Gunakan URL file gambar langsung, bukan tautan halaman berbagi.</small></label>
+      <label className="admin-product-image">URL foto atau tautan Google Drive<input name="image_url" type="url" placeholder="https://drive.google.com/file/d/..." required /><small>File Drive harus dapat diakses siapa saja yang memiliki tautan.</small></label>
       <button className="btn-primary" type="submit" disabled={busy}>{busy ? 'Menyimpan…' : 'Tambah menu'} <Plus size={15} /></button>
     </form>
     <div className="admin-product-list">{menuItems.map((product) => <div className="admin-product-row" key={product.id}>
-      <img src={product.image_url} alt="" />
+      <img src={normalizeImageUrl(product.image_url)} alt="" />
       <div className="admin-product-name"><strong>{product.name}</strong><small>{product.id} · {product.category}</small></div>
       <form className="admin-price-form" onSubmit={(event) => { event.preventDefault(); updateProduct(product.id, { price: Number(new FormData(event.currentTarget).get('price')) }) }}>
         <input aria-label={`Harga ${product.name}`} name="price" type="number" min="1" defaultValue={product.price} />
@@ -631,7 +635,7 @@ function AdminPage() {
       {tab !== 'Menu makanan' && <section className="admin-orders"><div className="admin-table-heading"><div><h2>{tab === 'Laporan' ? 'Riwayat transaksi' : 'Pesanan terbaru'}</h2><p>Pantau pembayaran dan status pesanan pelanggan.</p></div><label><select value={status} onChange={(e) => setStatus(e.target.value)}><option>Semua status</option><option>Menunggu konfirmasi</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option></select></label></div>
         {dashboardLoading ? <p className="admin-empty">Memuat data Supabase…</p> : <div className="table-scroll"><table><thead><tr><th>NO. PESANAN</th><th>PELANGGAN</th><th>WAKTU</th><th>TOTAL</th><th>STATUS</th><th>PEMBAYARAN</th></tr></thead><tbody>{visibleOrders.map((order) => <tr key={order.id}><td><strong>{order.order_code}</strong></td><td>{order.customer_name}</td><td>{new Date(order.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' })}</td><td>{currency(order.total)}</td><td><select className="order-status-select" value={order.status} onChange={(event) => updateOrder(order.id, { status: event.target.value })}><option value="pending">Menunggu</option><option value="processing">Diproses</option><option value="completed">Selesai</option><option value="cancelled">Dibatalkan</option></select></td><td>{order.payment_status === 'pending' && ['cod', 'transfer'].includes(order.payment_method) ? <button className="verify-btn" onClick={() => updateOrder(order.id, { payment_status: 'verified' })}>{order.payment_method === 'cod' ? 'Tandai dibayar' : 'Verifikasi transfer'}</button> : <span className="table-status done">{order.payment_status === 'verified' ? (order.payment_method === 'cod' ? 'Dibayar (COD)' : 'Terverifikasi') : order.payment_method === 'cod' ? 'Bayar di tempat' : order.payment_method === 'transfer' ? 'Transfer bank (lama)' : 'Digital / menunggu'}</span>}</td></tr>)}</tbody></table>{!visibleOrders.length && <p className="admin-empty">Belum ada pesanan untuk ditampilkan.</p>}</div>}
       </section>}
-      {tab === 'Menu makanan' ? <AdminProductManager products={adminProducts} onRefresh={refreshDashboard} /> : <section className="admin-menu-preview"><div><h2>Menu makanan</h2><p>Atur harga dan ketersediaan menu.</p></div><button className="view-all" onClick={() => setTab('Menu makanan')}>Kelola menu <ArrowRight size={15} /></button><div className="admin-menu-items">{adminProducts.slice(0, 3).map((product) => <div key={product.id}><img src={product.image_url} alt="" /><span><strong>{product.name}</strong><small>{product.category}</small></span><b>{currency(product.price)}</b><span className="stock-tag">{product.is_available ? 'Tersedia' : 'Habis'}</span></div>)}</div></section>}
+      {tab === 'Menu makanan' ? <AdminProductManager products={adminProducts} onRefresh={refreshDashboard} /> : <section className="admin-menu-preview"><div><h2>Menu makanan</h2><p>Atur harga dan ketersediaan menu.</p></div><button className="view-all" onClick={() => setTab('Menu makanan')}>Kelola menu <ArrowRight size={15} /></button><div className="admin-menu-items">{adminProducts.slice(0, 3).map((product) => <div key={product.id}><img src={normalizeImageUrl(product.image_url)} alt="" /><span><strong>{product.name}</strong><small>{product.category}</small></span><b>{currency(product.price)}</b><span className="stock-tag">{product.is_available ? 'Tersedia' : 'Habis'}</span></div>)}</div></section>}
     </main>
   </div>
 }
