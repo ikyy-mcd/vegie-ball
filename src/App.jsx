@@ -2,10 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, BadgeCheck, Banknote, Check, ChevronDown, Clock3,
-  Heart, MapPin, Menu as MenuIcon, Minus, Plus, QrCode, Search, ShoppingBag,
+  Heart, Leaf, MapPin, Menu as MenuIcon, Minus, Plus, QrCode, Search, ShoppingBag,
   ShoppingBasket, SlidersHorizontal, Sparkles, Star, Truck, X,
 } from 'lucide-react'
-import heroImage from './assets/mochiya-home-hero.jpg'
 import { normalizeImageUrl } from './imageUrl.js'
 import {
   createOrder as createSupabaseOrder,
@@ -46,9 +45,9 @@ const readStorage = (key, fallback) => {
 }
 
 function Logo({ light = false }) {
-  return <Link to="/" className={`brand ${light ? 'brand-light' : ''}`} aria-label="Mochiya, beranda">
+  return <Link to="/" className={`brand ${light ? 'brand-light' : ''}`} aria-label="Vegie Ball, beranda">
     <span className="brand-mark"><span /><span /><span /></span>
-    <span className="brand-name">mochi<span>ya</span><small>MOCHI · ES KRIM · PEPAYA</small></span>
+    <span className="brand-name">vegie<span>ball</span><small>GOOD FOOD, GOOD MOOD</small></span>
   </Link>
 }
 
@@ -63,7 +62,7 @@ function Header({ cartCount, openCart }) {
   }
   const navClass = ({ isActive }) => `nav-link${isActive ? ' nav-active' : ''}`
   return <>
-    <div className="announcement"><Sparkles size={14} /> Lembutnya mochi, segarnya pepaya <span className="announcement-dot">·</span><span>Es krim dingin di setiap gigitan</span></div>
+    <div className="announcement"><Sparkles size={14} /> Makan enak, tetap baik untuk bumi <span className="announcement-dot">·</span><span>Menu plant-based, dibuat segar setiap hari</span></div>
     <header className="site-header">
       <div className="header-inner">
         <button className="icon-btn mobile-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Buka navigasi"><MenuIcon size={22} /></button>
@@ -92,10 +91,10 @@ function Header({ cartCount, openCart }) {
 function Footer() {
   return <footer className="footer" id="footer">
     <div className="footer-inner">
-      <div className="footer-brand"><Logo light /><p>Mochi lembut berisi es krim creamy<br />dan potongan pepaya segar.</p><span className="copyright">© 2026 Mochiya. Dibuat dengan 💚</span></div>
+      <div className="footer-brand"><Logo light /><p>Lebih banyak kebaikan di setiap gigitan.<br />Plant-based, penuh rasa, dibuat sepenuh hati.</p><span className="copyright">© 2026 Vegie Ball. Dibuat dengan 💚</span></div>
       <div><h4>Jelajahi</h4><Link to="/menu">Semua Menu</Link><Link to="/pesanan">Cek Pesanan</Link></div>
       <div><h4>Pemesanan Online</h4><p>Pesan online 24 jam</p><span className="footer-open"><span /> Dapur buka 07.00–14.00 WIB</span></div>
-      <div><h4>Lokasi & bantuan</h4><p>Dapur Mochiya: Lobby MIPA FKIP UST.</p><p>WhatsApp 0858-6115-0075 untuk pertanyaan dan pesanan.</p><a className="footer-contact" href="https://wa.me/6285861150075">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
+      <div><h4>Lokasi & bantuan</h4><p>Dapur Vegie Ball: Lobby MIPA FKIP UST.</p><p>WhatsApp 0858-6115-0075 untuk pertanyaan dan pesanan.</p><a className="footer-contact" href="https://wa.me/6285861150075">Hubungi kami <ArrowRight size={15} /></a><Link className="admin-link" to="/admin">Masuk sebagai pemilik</Link></div>
     </div>
   </footer>
 }
@@ -123,45 +122,42 @@ function ProductGrid({ items, add, cart }) {
   return <div className="product-grid">{items.map((product) => <ProductCard key={product.id} product={product} add={add} quantity={cart[product.id] || 0} />)}</div>
 }
 
-function HomePage() {
+function HomePage({ add, cart, menuProducts }) {
   return <>
     <main>
       <section className="hero page-width">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> MOCHI ES KRIM DENGAN PEPAYA SEGAR</div>
-          <h1>Mochi lembut,<br />isi <em>istimewa.</em></h1>
-          <p className="hero-description">Kenali Mochiya: mochi kenyal yang menyimpan es krim creamy dan potongan buah pepaya segar di dalamnya. Manis, dingin, dan menyenangkan di setiap gigitan.</p>
-          <div className="hero-actions"><Link className="btn-primary" to="/menu">Jelajahi Mochiya <ArrowRight size={17} /></Link></div>
-          <div className="hero-proof"><div className="avatar-stack"><span>🍈</span><span>🍦</span><span>🍡</span></div><div><div className="proof-stars">MOCHI</div><small>Kenyal di luar, creamy di dalam</small></div><span className="proof-divider" /><div className="proof-leaf"><Sparkles size={17} /><small>Potongan pepaya</small></div></div>
-          <span className="hero-scribble">Dingin, lembut, bikin ceria ♡</span>
+          <div className="eyebrow"><span className="eyebrow-dot" /> 100% PLANT-BASED, 100% LEZAT</div>
+          <h1>Bakso tempe,<br />rasa <em>juara.</em></h1>
+          <p className="hero-description">Makanan baik nggak harus membosankan. Nikmati bakso tempe penuh rasa, dibuat segar dari bahan pilihan untuk hari yang lebih baik.</p>
+          <div className="hero-actions"><Link className="btn-primary" to="/menu">Pesan sekarang <ArrowRight size={17} /></Link><Link className="btn-text" to="/menu">Lihat menu favorit <ArrowRight size={16} /></Link></div>
+          <div className="hero-proof"><div className="avatar-stack"><span>🥬</span><span>🌱</span><span>💚</span></div><div><div className="proof-stars">★★★★★</div><small>Disukai pelanggan</small></div><span className="proof-divider" /><div className="proof-leaf"><Leaf size={17} /><small>100% nabati</small></div></div>
+          <span className="hero-scribble">Rasa rumahan, bahan pilihan ♡</span>
         </div>
         <div className="hero-visual">
-          <div className="hero-image-frame"><img src={heroImage} alt="Kemasan mochi Mochiya dengan pepaya segar" /></div>
-          <div className="hero-sticker"><span>MOCHI</span><strong>ya</strong><span>GOOD MOOD</span><Heart size={15} fill="currentColor" /></div>
-          <div className="hero-note"><span className="note-icon"><Sparkles size={18} /></span><span><strong>Isi istimewa</strong><small>Es krim & pepaya</small></span><BadgeCheck size={17} className="note-check" /></div>
+          <div className="hero-image-frame"><img src={foodPhoto('photo-1563245372-f21724e3856d', 1100)} alt="Semangkuk bakso tempe dengan sayuran segar" /></div>
+          <div className="hero-sticker"><span>GOOD</span><strong>food</strong><span>GOOD MOOD</span><Heart size={15} fill="currentColor" /></div>
+          <div className="hero-note"><span className="note-icon"><Leaf size={18} /></span><span><strong>Dibuat segar</strong><small>Setiap hari untukmu</small></span><BadgeCheck size={17} className="note-check" /></div>
           <span className="hero-sparkle sparkle-one">✳</span><span className="hero-sparkle sparkle-two">✳</span>
         </div>
       </section>
 
       <section className="benefit-strip page-width">
-        <div><span className="benefit-icon"><Sparkles size={19} /></span><span><strong>Mochi kenyal</strong><small>Lembut di setiap gigitan</small></span></div>
+        <div><span className="benefit-icon"><Leaf size={19} /></span><span><strong>100% Plant-based</strong><small>Baik untuk kamu & bumi</small></span></div>
         <i />
-        <div><span className="benefit-icon"><Heart size={18} /></span><span><strong>Es krim creamy</strong><small>Isian dingin yang lembut</small></span></div>
+        <div><span className="benefit-icon"><Sparkles size={18} /></span><span><strong>Fresh setiap hari</strong><small>Dimasak setelah dipesan</small></span></div>
         <i />
-        <div><span className="benefit-icon"><Sparkles size={18} /></span><span><strong>Pepaya segar</strong><small>Potongan buah di dalamnya</small></span></div>
+        <div><span className="benefit-icon"><Truck size={19} /></span><span><strong>Antar sampai rumah</strong><small>Kurir Vegie Ball sendiri</small></span></div>
         <i />
-        <div><span className="benefit-icon"><Truck size={19} /></span><span><strong>Antar sampai rumah</strong><small>Pesan mudah, nikmati dingin</small></span></div>
+        <div><span className="benefit-icon"><Heart size={18} /></span><span><strong>Dibuat sepenuh hati</strong><small>Rasa rumahan, selalu</small></span></div>
       </section>
 
       <section className="featured-section page-width" id="menu-favorit">
-        <div className="section-heading"><div><div className="eyebrow section-eyebrow">KENALAN DENGAN MOCHIYA</div><h2>Manis, dingin, <em>penuh kejutan</em></h2><p>Mochi lembut dengan perpaduan es krim dan pepaya segar.</p></div><Link className="view-all" to="/menu">Lihat pilihan menu <ArrowRight size={16} /></Link></div>
-        <div className="mochi-feature">
-          <img src={foodPhoto('photo-1623069399258-b0d1cc013bc8', 900)} alt="Mochi berwarna pink dengan isian lembut" loading="lazy" />
-          <div><span className="eyebrow section-eyebrow">MOCHIYA SIGNATURE</span><h3>Kenyal di luar,<br /><em>creamy di dalam.</em></h3><p>Setiap mochi membungkus es krim lembut dan potongan pepaya yang memberi rasa manis segar. Simpan dingin, lalu nikmati saat ingin camilan istimewa.</p><Link className="btn-primary" to="/menu">Temukan Mochiya <ArrowRight size={16} /></Link></div>
-        </div>
+        <div className="section-heading"><div><div className="eyebrow section-eyebrow">DARI DAPUR KAMI, UNTUK KAMU</div><h2>Menu yang bikin <em>jatuh hati</em></h2><p>Favorit semua orang, diracik dari bahan yang baik.</p></div><Link className="view-all" to="/menu">Lihat semua menu <ArrowRight size={16} /></Link></div>
+        <ProductGrid items={menuProducts.slice(0, 3)} add={add} cart={cart} />
       </section>
 
-      <section className="closing-cta page-width"><span className="cta-leaf"><Sparkles size={24} /></span><div><h2>Siap menikmati Mochiya?</h2><p>Mochi dingin dengan es krim dan pepaya menantimu.</p></div><Link to="/menu" className="btn-light">Pilih Mochiya <ArrowRight size={17} /></Link><span className="cta-decoration">✳</span></section>
+      <section className="closing-cta page-width"><span className="cta-leaf"><Leaf size={24} /></span><div><h2>Lagi pengin yang enak?</h2><p>Menu favoritmu tinggal selangkah lagi.</p></div><Link to="/menu" className="btn-light">Pilih menu <ArrowRight size={17} /></Link><span className="cta-decoration">✳</span></section>
     </main>
     <Footer />
   </>
@@ -201,7 +197,7 @@ function CartDrawer({ open, onClose, cart, updateQuantity, menuProducts }) {
 
 function QrisPaymentPanel({ total }) {
   return <div className="qris-payment-panel">
-    <img src={qrisImageUrl} alt="Kode pembayaran QRIS Mochiya" />
+    <img src={qrisImageUrl} alt="Kode pembayaran QRIS Vegie Ball" />
     <div className="qris-payment-copy">
       <strong>Bayar dengan QRIS</strong>
       <p>Pindai kode dengan mobile banking atau e-wallet, lalu bayar sesuai total pesanan.</p>
@@ -260,7 +256,7 @@ function CheckoutPage({ cart, clearCart, menuProducts, saveOrder, saveTracker })
   return <><main className="checkout-page page-width"><div className="breadcrumb"><Link to="/">Beranda</Link><span>/</span><span>Checkout</span></div><Link to="/menu" className="back-link"><ArrowLeft size={16} /> Kembali pilih menu</Link><h1>Satu langkah lagi<br />menuju <em>enak.</em></h1>
     <form className="checkout-layout" onSubmit={placeOrder}><div className="checkout-form">
       <section className="form-section"><div className="form-section-heading"><span className="step-number">01</span><div><h2>Informasi pemesan</h2><p>Kami akan menghubungimu lewat WhatsApp.</p></div></div><label className="field-label">Nama lengkap<input name="name" autoComplete="name" placeholder="Contoh: Dinda Putri" required /></label><label className="field-label">Nomor WhatsApp<input name="phone" type="tel" autoComplete="tel" placeholder="08xx xxxx xxxx" required /></label></section>
-      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Gratis di area kampus UST · luar kampus Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Waktu pengambilan dikonfirmasi via WhatsApp</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <><div className="delivery-area-options" role="group" aria-label="Pilih area pengantaran"><button type="button" aria-pressed={deliveryArea === 'campus'} className={`payment-option ${deliveryArea === 'campus' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('campus')}><MapPin size={17} /><span><strong>Di dalam kampus UST</strong><small>Gratis ongkir</small></span><span className="radio-dot" /></button><button type="button" aria-pressed={deliveryArea === 'outside'} className={`payment-option ${deliveryArea === 'outside' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('outside')}><Truck size={17} /><span><strong>Di luar kampus</strong><small>Ongkir Rp8.000</small></span><span className="radio-dot" /></button></div><label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama gedung/ruangan, jalan, kecamatan, kota..." rows="3" required /></label></>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Mochiya</strong><small>Lobby MIPA FKIP UST · Buka 07.00–14.00 WIB</small></span></div>}</section>
+      <section className="form-section"><div className="form-section-heading"><span className="step-number">02</span><div><h2>Mau dinikmati di mana?</h2><p>Pilih cara paling nyaman untukmu.</p></div></div><div className="choice-row"><button type="button" className={`choice-card ${fulfillment === 'delivery' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('delivery')}><Truck size={20} /><span><strong>Antar ke rumah</strong><small>Gratis di area kampus UST · luar kampus Rp8.000</small></span>{fulfillment === 'delivery' && <Check size={17} />}</button><button type="button" className={`choice-card ${fulfillment === 'pickup' ? 'choice-selected' : ''}`} onClick={() => setFulfillment('pickup')}><MapPin size={20} /><span><strong>Ambil sendiri</strong><small>Gratis · Waktu pengambilan dikonfirmasi via WhatsApp</small></span>{fulfillment === 'pickup' && <Check size={17} />}</button></div>{fulfillment === 'delivery' && <><div className="delivery-area-options" role="group" aria-label="Pilih area pengantaran"><button type="button" aria-pressed={deliveryArea === 'campus'} className={`payment-option ${deliveryArea === 'campus' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('campus')}><MapPin size={17} /><span><strong>Di dalam kampus UST</strong><small>Gratis ongkir</small></span><span className="radio-dot" /></button><button type="button" aria-pressed={deliveryArea === 'outside'} className={`payment-option ${deliveryArea === 'outside' ? 'choice-selected' : ''}`} onClick={() => setDeliveryArea('outside')}><Truck size={17} /><span><strong>Di luar kampus</strong><small>Ongkir Rp8.000</small></span><span className="radio-dot" /></button></div><label className="field-label address-label">Alamat pengantaran<textarea name="address" placeholder="Nama gedung/ruangan, jalan, kecamatan, kota..." rows="3" required /></label></>}{fulfillment === 'pickup' && <div className="pickup-address"><MapPin size={17} /><span><strong>Dapur Vegie Ball</strong><small>Lobby MIPA FKIP UST · Buka 07.00–14.00 WIB</small></span></div>}</section>
       <section className="form-section"><div className="form-section-heading"><span className="step-number">03</span><div><h2>Pilih pembayaran</h2><p>Pembayaran aman, pilih yang kamu suka.</p></div></div><div className="payment-options"><button type="button" className={`payment-option ${payment === 'cod' ? 'choice-selected' : ''}`} onClick={() => setPayment('cod')}><Banknote size={19} /><span><strong>Bayar di tempat (COD)</strong><small>{fulfillment === 'delivery' ? 'Bayar tunai ke kurir saat pesanan tiba' : 'Bayar tunai saat mengambil pesanan'}</small></span><span className="radio-dot" /></button><button type="button" className={`payment-option ${payment === 'digital' ? 'choice-selected' : ''}`} onClick={() => setPayment('digital')}><QrCode size={19} /><span><strong>QRIS</strong><small>Pindai kode QR dengan mobile banking atau e-wallet</small></span><span className="radio-dot" /></button></div>{payment === 'digital' && <QrisPaymentPanel total={subtotal + deliveryFee} />}</section>
       {error && <div className="form-error">{error}</div>}
     </div><aside className="order-summary"><h2>Ringkasan pesanan</h2>{items.length ? <div className="summary-items">{items.map((p) => <div key={p.id}><span>{cart[p.id]}× {p.name}</span><strong>{currency(cart[p.id] * p.price)}</strong></div>)}</div> : <div className="summary-empty">Belum ada menu di keranjang. <Link to="/menu">Pilih menu</Link></div>}<div className="summary-line"><span>Subtotal</span><strong>{currency(subtotal)}</strong></div><div className="summary-line"><span>Ongkos kirim</span><strong>{deliveryFee ? currency(deliveryFee) : 'Gratis'}</strong></div><div className="summary-grand"><span>Total pembayaran</span><strong>{currency(subtotal + deliveryFee)}</strong></div><button className="btn-primary full-btn" type="submit" disabled={!items.length || submitting}>{submitting ? 'Menyimpan pesanan…' : 'Buat pesanan'} {!submitting && <ArrowRight size={17} />}</button><p className="secure-note"><BadgeCheck size={15} /> Tanpa perlu daftar atau masuk akun</p><div className="order-hours"><Clock3 size={15} /> Pesan online 24 jam. Pesanan di luar jam dapur diproses saat dapur buka (07.00–14.00 WIB).</div></aside></form>
@@ -499,7 +495,7 @@ function PasswordSetupPage({ onComplete }) {
       if (!isAdmin) {
         const { error: signOutError } = await supabase.auth.signOut()
         if (signOutError) throw signOutError
-        throw new Error('Akun ini tidak memiliki akses pemilik Mochiya.')
+        throw new Error('Akun ini tidak memiliki akses pemilik Vegie Ball.')
       }
       onComplete()
     } catch (error) {
@@ -514,7 +510,7 @@ function PasswordSetupPage({ onComplete }) {
       <Logo />
       <span className="eyebrow section-eyebrow">AREA PEMILIK</span>
       <h1>Buat kata sandi<br /><em>pemilik.</em></h1>
-      <p>{checkingLink ? 'Memeriksa tautan email…' : 'Atur kata sandi untuk mengakses dashboard Mochiya.'}</p>
+      <p>{checkingLink ? 'Memeriksa tautan email…' : 'Atur kata sandi untuk mengakses dashboard Vegie Ball.'}</p>
       {errorMessage ? <div className="form-error">{errorMessage}</div> : <form onSubmit={handlePasswordSetup}>
         <label className="field-label">Kata sandi baru<input name="password" type="password" autoComplete="new-password" minLength={8} placeholder="Minimal 8 karakter" required disabled={checkingLink || authLoading} /></label>
         <label className="field-label">Konfirmasi kata sandi<input name="confirmation" type="password" autoComplete="new-password" minLength={8} placeholder="Ulangi kata sandi" required disabled={checkingLink || authLoading} /></label>
@@ -522,7 +518,7 @@ function PasswordSetupPage({ onComplete }) {
       </form>}
       <Link className="back-link" to="/admin"><ArrowLeft size={15} /> Kembali ke halaman admin</Link>
     </div>
-    <div className="admin-login-art"><div><span>🍡</span><h2>Manisnya mochi,<br />dimulai dari sini.</h2><p>Kelola pesanan dan menu Mochiya dengan mudah.</p></div></div>
+    <div className="admin-login-art"><div><span>🌱</span><h2>Rasa baik,<br />dimulai dari sini.</h2><p>Kelola pesanan dan menu Vegie Ball dengan mudah.</p></div></div>
   </main>
 }
 
@@ -614,7 +610,7 @@ function AdminPage() {
       if (roleError) throw roleError
       if (!isAdmin) {
         await supabase.auth.signOut()
-        throw new Error('Akun ini tidak memiliki akses pemilik Mochiya.')
+        throw new Error('Akun ini tidak memiliki akses pemilik Vegie Ball.')
       }
       setLoggedIn(true)
     } catch (error) {
@@ -624,7 +620,7 @@ function AdminPage() {
     }
   }
 
-  if (!loggedIn) return <main className="admin-login-page"><div className="admin-login-card"><Logo /><span className="eyebrow section-eyebrow">AREA PEMILIK</span><h1>Selamat datang<br /><em>kembali.</em></h1><p>Masuk untuk mengelola Mochiya.</p><form onSubmit={handleLogin}><label className="field-label">Email<input name="email" type="email" autoComplete="username" placeholder="nama@email.com" required /></label><label className="field-label">Kata sandi<input name="password" type="password" autoComplete="current-password" placeholder="Masukkan kata sandi" required /></label>{loginError && <div className="form-error">{loginError}</div>}<button className="btn-primary full-btn" type="submit" disabled={authLoading}>{authLoading ? 'Memeriksa akun…' : 'Masuk ke dashboard'} {!authLoading && <ArrowRight size={17} />}</button></form><Link className="back-link" to="/"><ArrowLeft size={15} /> Kembali ke website</Link></div><div className="admin-login-art"><div><span>🍡</span><h2>Manisnya mochi,<br />dimulai dari sini.</h2><p>Kelola pesanan dan menu Mochiya dengan mudah.</p></div></div></main>
+  if (!loggedIn) return <main className="admin-login-page"><div className="admin-login-card"><Logo /><span className="eyebrow section-eyebrow">AREA PEMILIK</span><h1>Selamat datang<br /><em>kembali.</em></h1><p>Masuk untuk mengelola Vegie Ball.</p><form onSubmit={handleLogin}><label className="field-label">Email<input name="email" type="email" autoComplete="username" placeholder="nama@email.com" required /></label><label className="field-label">Kata sandi<input name="password" type="password" autoComplete="current-password" placeholder="Masukkan kata sandi" required /></label>{loginError && <div className="form-error">{loginError}</div>}<button className="btn-primary full-btn" type="submit" disabled={authLoading}>{authLoading ? 'Memeriksa akun…' : 'Masuk ke dashboard'} {!authLoading && <ArrowRight size={17} />}</button></form><Link className="back-link" to="/"><ArrowLeft size={15} /> Kembali ke website</Link></div><div className="admin-login-art"><div><span>🌱</span><h2>Rasa baik,<br />dimulai dari sini.</h2><p>Kelola pesanan dan menu Vegie Ball dengan mudah.</p></div></div></main>
   const dateKey = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' }).format(new Date())
   const todaysOrders = adminOrders.filter((order) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jakarta' }).format(new Date(order.created_at)) === dateKey)
   const completedSales = todaysOrders.filter((order) => order.status === 'completed').reduce((total, order) => total + order.total, 0)
@@ -641,10 +637,10 @@ function AdminPage() {
     else setLoggedIn(false)
   }
   return <div className="admin-shell">
-    <aside className="admin-sidebar"><Logo /><span className="admin-side-label">WORKSPACE</span>{['Ringkasan', 'Pesanan', 'Menu makanan', 'Laporan'].map((item) => <button key={item} className={`admin-nav-item ${tab === item ? 'admin-nav-selected' : ''}`} onClick={() => setTab(item)}><span>{item === 'Ringkasan' ? '◫' : item === 'Pesanan' ? '▤' : item === 'Menu makanan' ? '♧' : '▥'}</span>{item}</button>)}<button className="admin-profile" onClick={handleSignOut}><span className="profile-avatar">M</span><span><strong>Pemilik Mochiya</strong><small>Keluar dari dashboard</small></span></button></aside>
+    <aside className="admin-sidebar"><Logo /><span className="admin-side-label">WORKSPACE</span>{['Ringkasan', 'Pesanan', 'Menu makanan', 'Laporan'].map((item) => <button key={item} className={`admin-nav-item ${tab === item ? 'admin-nav-selected' : ''}`} onClick={() => setTab(item)}><span>{item === 'Ringkasan' ? '◫' : item === 'Pesanan' ? '▤' : item === 'Menu makanan' ? '♧' : '▥'}</span>{item}</button>)}<button className="admin-profile" onClick={handleSignOut}><span className="profile-avatar">VB</span><span><strong>Pemilik Vegie Ball</strong><small>Keluar dari dashboard</small></span></button></aside>
     <main className="admin-main">
       <div className="admin-topbar"><div><span className="admin-side-label">{new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date()).toLocaleUpperCase('id-ID')}</span><h1>{tab === 'Ringkasan' ? 'Ringkasan hari ini' : tab}</h1></div><span className="admin-store-status"><span /> {isRestaurantOpen() ? 'Toko buka' : 'Toko tutup'}</span></div>
-      <div className="admin-welcome"><div><span className="eyebrow">HALO, PEMILIK MOCHIYA</span><h2>Hari yang baik untuk<br /><em>membuat mochi.</em></h2><p>Ringkasan ini terhubung ke data Supabase.</p></div><span className="admin-welcome-art">🍡</span></div>
+      <div className="admin-welcome"><div><span className="eyebrow">HALO, PEMILIK VEGIE BALL</span><h2>Hari yang baik untuk<br /><em>makanan yang baik.</em></h2><p>Ringkasan ini terhubung ke data Supabase.</p></div><span className="admin-welcome-art">🌿</span></div>
       {tab !== 'Menu makanan' && <div className="stats-grid">{stats.map(({ title, value, change, icon: Icon }) => <article className="stat-card" key={title}><span className="stat-icon"><Icon size={19} /></span><p>{title}</p><strong>{value}</strong><small>{change}</small></article>)}</div>}
       {dashboardError && <div className="form-error dashboard-error">{dashboardError}</div>}
       {tab !== 'Menu makanan' && <section className="admin-orders"><div className="admin-table-heading"><div><h2>{tab === 'Laporan' ? 'Riwayat transaksi' : 'Pesanan terbaru'}</h2><p>Pantau pembayaran dan status pesanan pelanggan.</p></div><label><select value={status} onChange={(e) => setStatus(e.target.value)}><option>Semua status</option><option>Menunggu konfirmasi</option><option>Diproses</option><option>Selesai</option><option>Dibatalkan</option></select></label></div>
@@ -702,7 +698,7 @@ function App() {
     {!isAdmin && <Header cartCount={cartCount} openCart={() => setCartOpen(true)} />}
     {!isAdmin && (!isSupabaseConfigured || menuError) && <div className={`backend-banner ${menuError ? 'backend-error' : ''}`}>{menuError || 'Mode demo aktif. Atur VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY untuk menghubungkan database Supabase.'}</div>}
     <Routes>
-      <Route path="/" element={<HomePage />} />
+      <Route path="/" element={<HomePage add={add} cart={cart} menuProducts={menuProducts} />} />
       <Route path="/menu" element={<MenuPage add={add} cart={cart} menuProducts={menuProducts} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} clearCart={clearCart} menuProducts={menuProducts} saveOrder={saveOrder} saveTracker={saveTracker} />} />
       <Route path="/pesanan" element={<OrderLookupPage trackers={trackers} />} />
