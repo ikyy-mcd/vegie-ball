@@ -142,7 +142,7 @@ function HomePage({ add, cart, menuProducts }) {
           <span className="hero-scribble">Rasa rumahan, bahan pilihan ♡</span>
         </div>
         <div className="hero-visual">
-          <div className="hero-image-frame"><img src={foodPhoto('photo-1563245372-f21724e3856d', 1100)} alt="Semangkuk bakso tempe dengan sayuran segar" /></div>
+          <div className="hero-image-frame"><img src={foodPhoto('photo-1529042410759-befb1204b468', 1100)} alt="Bakso dengan sayuran segar" /></div>
           <div className="hero-sticker"><span>GOOD</span><strong>food</strong><span>GOOD MOOD</span><Heart size={15} fill="currentColor" /></div>
           <div className="hero-note"><span className="note-icon"><Leaf size={18} /></span><span><strong>Dibuat segar</strong><small>Setiap hari untukmu</small></span><BadgeCheck size={17} className="note-check" /></div>
           <span className="hero-sparkle sparkle-one">✳</span><span className="hero-sparkle sparkle-two">✳</span>
