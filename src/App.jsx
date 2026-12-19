@@ -22,8 +22,15 @@ const products = [
   { id: 'soup', name: 'Sop Bakso Sehat', category: 'Bakso Tempe', price: 30000, rating: '4.7', badge: '', description: 'Semangkuk hangat bakso tempe, sayuran, dan kuah gurih.', image: foodPhoto('photo-1547592180-85f173990554'), color: 'lilac' },
   { id: 'sate', name: 'Sate Tempe Bumbu Kacang', category: 'Camilan', price: 24000, rating: '4.8', badge: '', description: 'Tempe bakar berbumbu dengan saus kacang khas rumahan.', image: foodPhoto('photo-1529042410759-befb1204b468'), color: 'mint' },
   { id: 'salad', name: 'Salad Segar Nusantara', category: 'Menu Sehat', price: 27000, rating: '4.6', badge: '', description: 'Sayur lokal renyah dengan dressing wijen yang ringan.', image: foodPhoto('photo-1512621776951-a57141f2eefd'), color: 'cream' },
+  { id: 'es-teh', name: 'Es Teh Manis', category: 'Minuman', price: 3000, rating: '4.8', badge: '', description: 'Teh manis dingin, segar untuk menemani hidangan.', image: foodPhoto('photo-1556679343-c7306c1976bc'), color: 'cream' },
+  { id: 'es-jeruk', name: 'Es Jeruk', category: 'Minuman', price: 5000, rating: '4.8', badge: '', description: 'Perasan jeruk segar disajikan dingin.', image: foodPhoto('photo-1600271886742-f049cd451bba'), color: 'peach' },
+  { id: 'air-mineral', name: 'Air Mineral', category: 'Minuman', price: 3000, rating: '4.8', badge: '', description: 'Air mineral dalam kemasan, disajikan dingin.', image: foodPhoto('photo-1523362628745-0c100150b504'), color: 'mint' },
+  { id: 'lemon-tea', name: 'Lemon Tea', category: 'Minuman', price: 6000, rating: '4.8', badge: '', description: 'Teh segar dengan rasa lemon yang ringan.', image: foodPhoto('photo-1556679343-c7306c1976bc'), color: 'cream' },
+  { id: 'es-cokelat', name: 'Es Cokelat', category: 'Minuman', price: 8000, rating: '4.8', badge: '', description: 'Minuman cokelat dingin dengan rasa manis yang pas.', image: foodPhoto('photo-1577805947697-89e18249d767'), color: 'peach' },
+  { id: 'kopi-susu', name: 'Kopi Susu', category: 'Minuman', price: 10000, rating: '4.8', badge: '', description: 'Perpaduan kopi dan susu yang nikmat disajikan dingin.', image: foodPhoto('photo-1461023058943-07fcbe16d735'), color: 'cream' },
+  { id: 'jus-alpukat', name: 'Jus Alpukat', category: 'Minuman', price: 10000, rating: '4.8', badge: '', description: 'Jus alpukat lembut dan menyegarkan.', image: foodPhoto('photo-1546173159-315724a31696'), color: 'mint' },
 ]
-const categories = ['Semua Menu', 'Bakso Tempe', 'Rice Bowl', 'Camilan', 'Menu Sehat']
+const categories = ['Semua Menu', 'Bakso Tempe', 'Rice Bowl', 'Camilan', 'Menu Sehat', 'Minuman']
 const currency = (amount) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(amount)
 const qrisImageUrl = normalizeImageUrl('https://drive.google.com/file/d/1ICGxtv_v8qqOzrz2ve0qzw2ylYiH_kP8/view?usp=sharing')
 const getAuthLinkType = () => {
