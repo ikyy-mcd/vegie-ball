@@ -4,5 +4,5 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/vegie-ball/',
+  base: process.env.VERCEL ? '/' : '/vegie-ball/',
 })
